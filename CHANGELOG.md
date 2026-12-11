@@ -1,5 +1,11 @@
 # @brishstack/tsconfig
 
+## 0.1.1
+
+### Patch Changes
+
+- 1b816a8: Document how to verify a release's provenance with `npm audit signatures`. This is the first version published from CI through npm Trusted Publishing, with a provenance attestation.
+
 ## 0.1.0
 
 ### Minor Changes
