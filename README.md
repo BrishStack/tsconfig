@@ -51,6 +51,16 @@ Set `rootDir`, `outDir` and `include` in your own file: paths in a shared preset
 
 Override anything in your own `compilerOptions`.
 
+## Verifying releases
+
+Releases are published from this repository's [release workflow](https://github.com/BrishStack/tsconfig/blob/main/.github/workflows/release.yml) through npm Trusted Publishing, with no npm token stored anywhere, and carry a [provenance attestation](https://docs.npmjs.com/generating-provenance-statements) linking the package to the commit and workflow run that built it. To check the packages installed in your project:
+
+```sh
+npm audit signatures
+```
+
+Version 0.1.0 was published by hand before Trusted Publishing was set up, so it has no provenance attestation.
+
 ## License
 
 MIT © BrishStack
