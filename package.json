@@ -29,7 +29,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.mjs\"",
     "changeset": "changeset",
     "release": "changeset publish",
     "version-packages": "changeset version"
