@@ -1,6 +1,6 @@
 {
   "name": "@brishstack/tsconfig",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shared TypeScript configuration for BrishStack projects: strict defaults and the @brishstack/js JSX runtime.",
   "keywords": [
     "brishstack",
