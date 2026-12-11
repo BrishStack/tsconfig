@@ -1,0 +1,45 @@
+name: Release
+
+# Publishes to npm when main carries a version that is not on npm yet.
+# Versions are bumped by a maintainer running `npm run version-packages` locally and
+# committing the result, so every commit stays authored and signed off by a person.
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write # push the release tag
+  id-token: write # npm Trusted Publishing (OIDC) and provenance; no npm token is stored
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Use an npm version that supports Trusted Publishing
+        run: npm install --global npm@latest
+      - run: npm ci
+      - run: npm test
+      - name: Publish if this version is not on npm yet
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published; nothing to do."
+            exit 0
+          fi
+          if ls .changeset/*.md 2>/dev/null | grep -qv '/README.md$'; then
+            echo "Unreleased changesets are pending; run 'npm run version-packages' first."
+            exit 0
+          fi
+          npm publish --provenance --access public
+          git tag "v$version"
+          git push origin "v$version"

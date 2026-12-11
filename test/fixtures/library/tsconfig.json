@@ -1,0 +1,5 @@
+{
+  "extends": "@brishstack/tsconfig/library",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
+  "include": ["src"]
+}

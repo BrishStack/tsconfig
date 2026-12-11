@@ -1,0 +1,5 @@
+/node_modules/
+/test/fixtures/*/node_modules/@brishstack/tsconfig
+/test/fixtures/*/dist/
+*.tgz
+.DS_Store
