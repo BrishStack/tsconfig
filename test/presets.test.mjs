@@ -65,6 +65,8 @@ test('strict checks are on: unchecked array access is an error', () => {
 test('the published package contains only the presets, README, license and package.json', () => {
   const result = spawnSync('npm', ['pack', '--dry-run', '--json'], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
-  const files = JSON.parse(result.stdout)[0].files.map((f) => f.path).sort();
+  // npm 10 and 11 print an array of packages; npm 12 prints an object keyed by package name.
+  const [pack] = Object.values(JSON.parse(result.stdout));
+  const files = pack.files.map((f) => f.path).sort();
   assert.deepEqual(files, ['LICENSE', 'README.md', 'library.json', 'package.json', 'tsconfig.json']);
 });
